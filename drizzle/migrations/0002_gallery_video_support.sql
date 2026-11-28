@@ -1,0 +1,1 @@
+alter table public.gallery_images add column media_type text not null default 'image';

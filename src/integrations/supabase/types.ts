@@ -118,6 +118,7 @@ export type Database = {
           created_at: string
           id: string
           image_url: string
+          media_type: string
           sort: number
           title: string
         }
@@ -126,6 +127,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url: string
+          media_type?: string
           sort?: number
           title?: string
         }
@@ -134,6 +136,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string
+          media_type?: string
           sort?: number
           title?: string
         }

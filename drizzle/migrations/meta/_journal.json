@@ -15,6 +15,13 @@
       "when": 1795906007990,
       "tag": "0001_restrict_media_reads_to_published_images",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795906461543,
+      "tag": "0002_gallery_video_support",
+      "breakpoints": true
     }
   ]
 }

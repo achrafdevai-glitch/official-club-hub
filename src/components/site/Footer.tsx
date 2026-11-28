@@ -24,7 +24,7 @@ export function Footer() {
         <div className="text-sm text-ink-foreground/70">
           <h3 className="font-display font-semibold text-ink-foreground">Contact</h3>
           <p className="mt-3">{c["email"]}</p>
-          <p>{c["phone"]}</p>
+          {c["phone"] && <p>{c["phone"]}</p>}
           <p>{c["location"]}</p>
           <Socials contact={c} className="mt-4" />
         </div>

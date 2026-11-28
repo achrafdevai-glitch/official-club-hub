@@ -48,7 +48,7 @@ function Contact() {
       <PageHero eyebrow="Contact" title="Let's talk" sub="Questions, partnerships or ideas — we'd love to hear from you." />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-5">
-          {[{ I: Mail, v: c["email"] }, { I: Phone, v: c["phone"] }, { I: MapPin, v: c["location"] }].map(({ I, v }, i) => (
+          {[{ I: Mail, v: c["email"] }, { I: Phone, v: c["phone"] }, { I: MapPin, v: c["location"] }].filter((x) => x.v).map(({ I, v }, i) => (
             <div key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5"><I className="shrink-0 text-accent" /><span className="min-w-0">{v}</span></div>
           ))}
           <Socials contact={c} className="text-primary" />

@@ -31,7 +31,7 @@ function Gallery() {
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
               {list.map((g, i) => g.src && (
                 <button key={g.id} onClick={() => setIdx(i)} className="group relative mb-4 block w-full overflow-hidden rounded-3xl">
-                  <img src={g.src} alt={g.title} loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />
+                  {g.media_type === "video" ? <video src={g.src} muted loop playsInline autoPlay preload="metadata" aria-label={g.title} className="w-full transition duration-500 group-hover:scale-105" /> : <img src={g.src} alt={g.title} loading="lazy" className="w-full transition duration-500 group-hover:scale-105" />}
                   <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/80 p-4 text-left text-sm text-ink-foreground opacity-0 transition group-hover:opacity-100">{g.title} · {g.category}</span>
                 </button>
               ))}
@@ -44,7 +44,7 @@ function Gallery() {
           <button aria-label="Close" className="absolute right-4 top-4 text-ink-foreground"><X className="size-8" /></button>
           <button aria-label="Previous" className="absolute left-2 text-ink-foreground" onClick={(e) => { e.stopPropagation(); setIdx((idx - 1 + list.length) % list.length); }}><ChevronLeft className="size-10" /></button>
           <figure onClick={(e) => e.stopPropagation()} className="max-h-full max-w-5xl">
-            <img src={cur.src ?? ""} alt={cur.title} className="max-h-[80vh] rounded-2xl object-contain" />
+            {cur.media_type === "video" ? <video src={cur.src ?? ""} muted loop playsInline autoPlay controls className="max-h-[80vh] rounded-2xl" /> : <img src={cur.src ?? ""} alt={cur.title} className="max-h-[80vh] rounded-2xl object-contain" />}
             <figcaption className="mt-3 text-center text-ink-foreground">{cur.title} · {cur.category}</figcaption>
           </figure>
           <button aria-label="Next" className="absolute right-2 text-ink-foreground" onClick={(e) => { e.stopPropagation(); setIdx((idx + 1) % list.length); }}><ChevronRight className="size-10" /></button>

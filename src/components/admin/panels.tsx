@@ -300,7 +300,7 @@ export function GalleryAdmin() {
       </div>
       {data.length === 0 ? <Empty>No images yet.</Empty> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.map((g) => (
         <div key={g.id} className={card}>
-          {g.src && <img src={g.src} alt={g.title} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />}
+          {g.src && (g.media_type === "video" ? <video src={g.src} muted playsInline preload="metadata" className="aspect-[4/3] w-full rounded-2xl object-cover" /> : <img src={g.src} alt={g.title} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />)}
           <Input className="mt-3" defaultValue={g.title} onBlur={(e) => e.target.value !== g.title && update(g.id, { title: e.target.value.slice(0, 150) })} aria-label="Title" />
           <div className="mt-2 flex gap-2"><select aria-label="Album" className={`${sel} flex-1`} defaultValue={g.category} onChange={(e) => update(g.id, { category: e.target.value })}>{GALLERY_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
             <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => remove(g)}><Trash2 /></Button></div>

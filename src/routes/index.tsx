@@ -87,7 +87,7 @@ function Index() {
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {(gallery ?? []).slice(0, 3).map((g) => g.src && (
-              <img key={g.id} src={g.src} alt={g.title} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover transition hover:opacity-90" />
+              <div key={g.id}>{g.media_type === "video" ? <video src={g.src} muted loop playsInline autoPlay preload="metadata" aria-label={g.title} className="aspect-[4/3] w-full rounded-3xl object-cover transition hover:opacity-90" /> : <img src={g.src} alt={g.title} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover transition hover:opacity-90" />}</div>
             ))}
           </div>
         </div>
@@ -108,7 +108,7 @@ function Index() {
         <div>
           <h2 className="font-display text-3xl font-bold">Get in touch</h2>
           <p className="mt-3 text-muted-foreground">{c["location"]}</p>
-          <p className="mt-1 font-medium">{c["email"]} · {c["phone"]}</p>
+          <p className="mt-1 font-medium">{[c["email"], c["phone"]].filter(Boolean).join(" · ")}</p>
         </div>
         <div className="flex items-center gap-4 md:justify-end">
           <Socials contact={c} className="text-primary" />
