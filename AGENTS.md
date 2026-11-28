@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Admin checks are enforced by RLS via public.has_role(); the UI isAdmin flag is only a hint.
+- Private student files go in the private `documents` bucket under `<user_id>/...`, viewed only via short signed URLs.
+- Public media: workspace blocks public buckets, so `media` is private with anon read and URLs are signed at read time; values starting with "/" are files in /public.
+- Editable page copy lives in `site_content` (key → jsonb) and is edited generically in the admin Content tab.
+- Signup auto-confirms email (user wanted immediate login).
