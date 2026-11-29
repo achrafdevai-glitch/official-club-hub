@@ -12,10 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { YEARS } from "../register";
+import { YEARS } from "@/lib/registration";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "My account | CIA Club" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...pageHead("My account", "Your CIA club profile, membership application and notifications.").meta, { name: "robots", content: "noindex" }] }),
   component: Dashboard,
 });
 
