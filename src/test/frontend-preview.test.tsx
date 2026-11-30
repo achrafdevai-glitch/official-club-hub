@@ -21,7 +21,7 @@ describe("Frontend-only previews", () => {
   it("changes application status locally without a database mutation", () => {
     render(<FrontendAdmin />);
     fireEvent.click(screen.getByRole("button", { name: "Review application" }));
-    fireEvent.click(screen.getByRole("button", { name: "Accept", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Accept$/ }));
     expect(screen.getAllByText("Accepted").length).toBeGreaterThan(0);
     expect(api.from).not.toHaveBeenCalled();
     expect(api.signUp).not.toHaveBeenCalled();
