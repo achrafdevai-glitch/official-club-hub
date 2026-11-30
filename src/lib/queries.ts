@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { signPublishedMedia } from "./media.functions";
 
 export const CATEGORY_LABELS = {
   executive_board: "Executive Board",
@@ -13,8 +14,8 @@ export const GALLERY_CATEGORIES = ["Events", "Workshops", "Activities", "Project
 export async function resolveMedia(value: string | null | undefined): Promise<string | null> {
   if (!value) return null;
   if (value.startsWith("/") || value.startsWith("http")) return value;
-  const { data } = await supabase.storage.from("media").createSignedUrl(value, 60 * 60 * 24);
-  return data?.signedUrl ?? null;
+  const map = await signPublishedMedia({ data: { paths: [value] } });
+  return map[value] ?? null;
 }
 
 export async function signedDoc(path: string | null | undefined) {

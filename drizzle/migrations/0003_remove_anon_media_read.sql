@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "media published read" ON storage.objects;
