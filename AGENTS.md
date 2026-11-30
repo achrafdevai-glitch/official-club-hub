@@ -35,4 +35,5 @@ use the editor.
 - Public media: workspace blocks public buckets, so `media` is private with anon read and URLs are signed at read time; values starting with "/" are files in /public.
 - Editable page copy lives in `site_content` (key → jsonb) and is edited generically in the admin Content tab.
 - Signup auto-confirms email (user wanted immediate login).
-- Frontend previews use component-local temporary data and never call account, storage or database mutations; the public admin preview remains separate from the secured live admin so it cannot expose private records.
+- All displayed routes use frontend-only data and never call backend authentication, database or storage; legacy backend modules remain dormant for future replacement.
+- Registration and application files use a shared in-memory frontend store with revocable object URLs, so settings can preview attachments without persisting private documents or passwords.

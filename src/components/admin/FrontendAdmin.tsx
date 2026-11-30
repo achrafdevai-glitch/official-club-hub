@@ -28,6 +28,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { checkImage } from "@/components/site/FileField";
+import { useFrontend, updateFrontend } from "@/lib/frontend-store";
+import { DocumentSettings } from "@/components/site/DocumentSettings";
 
 const specialties = [
   "Software Development",
@@ -114,7 +116,12 @@ function Field({
 
 export function FrontendAdmin() {
   const [tab, setTab] = useState("overview");
-  const [status, setStatus] = useState<Status>("Pending");
+  const local = useFrontend();
+  const [sampleStatus, setSampleStatus] = useState<Status>("Pending");
+  const status: Status = local.application ? local.application.status === "accepted" ? "Accepted" : local.application.status === "rejected" ? "Rejected" : "Pending" : sampleStatus;
+  const setStatus = (value: Status) => { setSampleStatus(value); if (local.application) updateFrontend({ application: { ...local.application, status: value === "Accepted" ? "accepted" : value === "Rejected" ? "rejected" : "pending" } }); };
+  const applicant = [local.profile.first_name, local.profile.last_name].filter(Boolean).join(" ") || "Sample applicant";
+  const applicantEmail = local.profile.email || "student@example.com";
   const [filter, setFilter] = useState("All statuses");
   const [review, setReview] = useState(false);
   const [note, setNote] = useState("");
@@ -202,7 +209,7 @@ export function FrontendAdmin() {
   ] as const;
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-8 grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <span className="text-xs font-semibold uppercase text-accent">CIA · Administration</span>
           <h1 className="mt-2 font-display text-3xl font-bold">Admin dashboard</h1>
@@ -210,7 +217,7 @@ export function FrontendAdmin() {
             Frontend preview · Sample records · Changes reset on refresh
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={reset}>
             <RotateCcw className="size-4" />
             Reset preview
@@ -222,7 +229,7 @@ export function FrontendAdmin() {
       </div>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-muted p-1">
-          {["overview", "applications", "users", "team", "gallery", "content", "messages"].map(
+          {["overview", "applications", "users", "team", "gallery", "content", "messages", "settings"].map(
             (name) => (
               <TabsTrigger key={name} value={name} className="capitalize">
                 {name}
@@ -248,10 +255,10 @@ export function FrontendAdmin() {
           <div className="mt-8 border-t border-border pt-6">
             <h2 className="font-display text-xl font-semibold">Awaiting review</h2>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
+              <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-3 sm:flex">
                 <img src="/logo.png" alt="CIA" className="size-12 rounded-md object-contain" />
                 <div>
-                  <p className="font-semibold">Sample applicant</p>
+                  <p className="break-words font-semibold">{applicant}</p>
                   <p className="text-sm text-muted-foreground">Software Development · Master 1</p>
                 </div>
                 <Badge status={status} />
@@ -269,7 +276,7 @@ export function FrontendAdmin() {
           </div>
         </TabsContent>
         <TabsContent value="applications" className="mt-6 space-y-5">
-          <div className="flex items-center justify-between gap-4">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
             <h2 className="font-display text-xl font-semibold">Membership applications</h2>
             <select
               className={selectClass}
@@ -285,9 +292,9 @@ export function FrontendAdmin() {
           {filter === "All statuses" || filter === status ? (
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-5">
               <div>
-                <p className="font-semibold">Sample applicant</p>
+                <p className="break-words font-semibold">{applicant}</p>
                 <p className="text-sm text-muted-foreground">
-                  student@example.com · Software Development
+                  {applicantEmail} · Software Development
                 </p>
               </div>
               <div className="flex gap-3">
@@ -324,7 +331,7 @@ export function FrontendAdmin() {
               <option>1st year (L1)</option>
             </select>
           </div>
-          {"sample applicant student@example.com computer science".includes(search.toLowerCase()) &&
+          {`${applicant} ${applicantEmail} ${local.profile.major || "Computer Science"}`.toLowerCase().includes(search.toLowerCase()) &&
           (year === "All years" || year === "Master 1") ? (
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-left text-sm">
@@ -339,8 +346,8 @@ export function FrontendAdmin() {
                 </thead>
                 <tbody>
                   <tr className="bg-card">
-                    <td className="p-4">Sample applicant</td>
-                    <td className="p-4">student@example.com</td>
+                    <td className="p-4">{applicant}</td>
+                    <td className="p-4">{applicantEmail}</td>
                     <td className="p-4">Computer Science</td>
                     <td className="p-4 whitespace-nowrap">Master 1</td>
                     <td className="p-4">
@@ -392,7 +399,7 @@ export function FrontendAdmin() {
               .map((m) => (
                 <div
                   key={m.id}
-                  className="flex items-center gap-4 rounded-lg border border-border bg-card p-4"
+                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-border bg-card p-4 sm:flex"
                 >
                   <img
                     src={m.photo}
@@ -404,7 +411,7 @@ export function FrontendAdmin() {
                     <p className="text-sm text-muted-foreground">{m.role}</p>
                     <p className="text-xs text-muted-foreground">{m.category}</p>
                   </div>
-                  <div className="flex shrink-0">
+                  <div className="col-span-2 flex shrink-0 justify-end sm:col-auto">
                     <Button
                       size="icon"
                       variant="ghost"
@@ -500,7 +507,7 @@ export function FrontendAdmin() {
                       )
                     }
                   />
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <select
                       className={`${selectClass} min-w-0 flex-1`}
                       aria-label={`Album for image ${g.id}`}
@@ -600,12 +607,13 @@ export function FrontendAdmin() {
             </div>
           ))}
         </TabsContent>
+        <TabsContent value="settings" className="glass-panel mt-6 rounded-lg p-4 sm:p-6"><h2 className="mb-5 font-display text-2xl font-semibold">Settings</h2><DocumentSettings /></TabsContent>
       </Tabs>
       <Dialog open={review} onOpenChange={setReview}>
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Sample applicant</DialogTitle>
-            <DialogDescription>Sample application · student@example.com</DialogDescription>
+            <DialogTitle>{applicant}</DialogTitle>
+            <DialogDescription>Temporary application · {applicantEmail}</DialogDescription>
           </DialogHeader>
           <div className="flex items-center gap-4">
             <img src="/logo.png" alt="CIA" className="size-20 rounded-md object-contain" />
@@ -613,14 +621,14 @@ export function FrontendAdmin() {
               <Badge status={status} />
               <p className="text-sm">Software Development</p>
               <p className="text-xs text-muted-foreground">
-                Enrollment certificate: not attached in sample
+                {local.application ? "Enrollment certificate attached" : "No certificate attached"}
               </p>
             </div>
           </div>
           <div>
             <Label>Experience</Label>
             <p className="mt-2 rounded-md bg-muted p-3 text-sm">
-              Sample experience: university web development projects and an interest in AI.
+              {local.application?.experience || "Sample experience: university web development projects and an interest in AI."}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -637,6 +645,7 @@ export function FrontendAdmin() {
               </Button>
             ))}
           </div>
+          <DocumentSettings />
           <Label htmlFor="review-note">Internal review notes</Label>
           {notes.map((n, i) => (
             <p key={i} className="break-words rounded-md bg-muted p-3 text-sm">
@@ -664,15 +673,15 @@ export function FrontendAdmin() {
       <Dialog open={userOpen} onOpenChange={setUserOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Sample applicant</DialogTitle>
-            <DialogDescription>Sample profile · no private documents</DialogDescription>
+            <DialogTitle>{applicant}</DialogTitle>
+            <DialogDescription>Temporary student profile</DialogDescription>
           </DialogHeader>
           <dl className="grid grid-cols-2 gap-4">
             {[
-              ["Email", "student@example.com"],
-              ["Major", "Computer Science"],
-              ["Academic year", "Master 1"],
-              ["Interests", "AI and web development"],
+              ["Email", applicantEmail],
+              ["Major", local.profile.major || "Computer Science"],
+              ["Academic year", local.profile.academic_year || "Master 1"],
+              ["Interests", local.profile.interests || "AI and web development"],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-sm text-muted-foreground">{k}</dt>
@@ -680,6 +689,7 @@ export function FrontendAdmin() {
               </div>
             ))}
           </dl>
+          <DocumentSettings />
         </DialogContent>
       </Dialog>
       <Dialog open={!!edit} onOpenChange={(open) => !open && setEdit(null)}>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 import { contentQuery } from "@/lib/queries";
 import { PageHero } from "@/components/site/ui";
 import { Socials } from "@/components/site/Socials";
@@ -36,10 +36,8 @@ function Contact() {
     const r = schema.safeParse(form);
     if (!r.success) { toast.error(r.error.issues[0]?.message ?? "Invalid form"); return; }
     setBusy(true);
-    const { error } = await supabase.from("contact_messages").insert(r.data);
     setBusy(false);
-    if (error) { toast.error("Could not send your message. Please try again."); return; }
-    toast.success("Message sent! We'll get back to you soon.");
+    toast.success("Form validated locally. No message was sent.");
     setForm({ name: "", email: "", subject: "", message: "" });
   };
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
@@ -49,7 +47,7 @@ function Contact() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-5">
           {[{ I: Mail, v: c["email"] }, { I: Phone, v: c["phone"] }, { I: MapPin, v: c["location"] }].filter((x) => x.v).map(({ I, v }, i) => (
-            <div key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5"><I className="shrink-0 text-accent" /><span className="min-w-0">{v}</span></div>
+            <div key={i} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5"><I className="shrink-0 text-accent" /><span className="min-w-0 break-words">{v}</span></div>
           ))}
           <Socials contact={c} className="text-primary" />
         </div>

@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,7 @@ function Reset() {
     e.preventDefault();
     if (pw.length < 8) { toast.error("Password must be at least 8 characters."); return; }
     if (pw !== pw2) { toast.error("Passwords do not match."); return; }
-    const { error } = await supabase.auth.updateUser({ password: pw });
-    if (error) { toast.error("This reset link is invalid or has expired."); return; }
-    toast.success("Password updated.");
+    toast.success("Password form validated. No password was stored or changed.");
     navigate({ to: "/dashboard" });
   };
   return (

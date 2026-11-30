@@ -171,3 +171,41 @@
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility animate-rise { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Frosted surfaces retain an opaque fallback on browsers without backdrop filters. */
+:root {
+  --glass-surface: oklch(1 0 0 / 0.76);
+  --glass-border: oklch(1 0 0 / 0.85);
+  --glass-shadow: 0 8px 32px oklch(0.2 0.08 275 / 0.07);
+}
+.dark { --glass-surface: oklch(0.208 0.042 265.755 / 0.84); --glass-border: oklch(1 0 0 / 0.15); }
+@utility glass-panel {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background-image: linear-gradient(135deg, var(--background), var(--secondary)); }
+  main, main > div, [role="tabpanel"] { min-width: 0; }
+  main h1, main h2, main h3, main p, main dd { overflow-wrap: anywhere; letter-spacing: 0; }
+  img, video, object { max-width: 100%; }
+  input, textarea, select { min-width: 0; }
+}
+main .bg-card { background: var(--glass-surface); backdrop-filter: blur(20px) saturate(130%); box-shadow: var(--glass-shadow); }
+[role="dialog"] { max-height: 90dvh; overflow-y: auto; }
+@media (max-width: 639px) {
+  main .text-5xl { font-size: 2.25rem; }
+  main .p-10 { padding: 1.25rem; }
+  main .p-8 { padding: 1.25rem; }
+  main .py-20 { padding-block: 3rem; }
+  main .gap-6 { gap: 1rem; }
+  input, textarea, select { font-size: 16px; }
+  [role="tablist"] { display: flex; width: 100%; height: auto; flex-wrap: wrap; }
+  [role="tab"] { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

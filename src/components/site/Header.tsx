@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { supabase } from "@/integrations/supabase/client";
+import { resetFrontend } from "@/lib/frontend-store";
 
 export const NAV = [
   { to: "/", label: "Home" },
@@ -22,7 +22,7 @@ export function useSignOut() {
   return async () => {
     await qc.cancelQueries();
     qc.clear();
-    await supabase.auth.signOut();
+    resetFrontend();
     navigate({ to: "/auth", replace: true });
   };
 }
@@ -33,7 +33,7 @@ export function Header() {
   const signOut = useSignOut();
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center px-4 lg:flex lg:justify-between">
         <Link to="/" aria-label="Home" className="rounded-lg bg-card px-2 py-1"><Logo className="h-9" /></Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
@@ -56,7 +56,7 @@ export function Header() {
             </>
           )}
         </div>
-        <button className="lg:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </div>
       {open && (
         <div className="border-t border-border bg-background px-4 py-3 lg:hidden">

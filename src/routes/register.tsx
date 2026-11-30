@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { FileField, checkImage } from "@/components/site/FileField";
 import { pageHead } from "@/lib/head";
+import { updateFrontend } from "@/lib/frontend-store";
 import { YEARS, registrationSchema, registrationSteps } from "@/lib/registration";
 
 export const Route = createFileRoute("/register")({
@@ -97,6 +98,8 @@ function Register() {
     if (Object.keys(next).length) return;
     if (step < 3) setStep(step + 1);
     else {
+      const { password: _password, ...profile } = f;
+      updateFrontend({ signedIn: true, profile, front, back, application: null });
       setF((old) => ({ ...old, password: "" }));
       setFront(null);
       setBack(null);
@@ -107,13 +110,13 @@ function Register() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <ShieldCheck className="mx-auto size-14 text-success" />
-        <h1 className="mt-6 font-display text-3xl font-bold">Registration preview complete</h1>
+        <h1 className="mt-6 font-display text-3xl font-bold">Registration complete</h1>
         <p className="mt-3 text-muted-foreground">
-          No account was created and no documents were uploaded.
+          Details and attachments are available for this session only. No account was created or files uploaded.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild>
-            <Link to="/admin-preview">Open admin preview</Link>
+            <Link to="/dashboard">Open settings</Link>
           </Button>
           <Button
             variant="outline"
@@ -135,7 +138,7 @@ function Register() {
   ];
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 md:py-14">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
         <div>
           <span className="text-xs font-semibold uppercase text-accent">
             CIA · Student registration
@@ -168,7 +171,7 @@ function Register() {
           </li>
         ))}
       </ol>
-      <form onSubmit={submit} noValidate className="mx-auto max-w-3xl">
+      <form onSubmit={submit} noValidate className="glass-panel mx-auto max-w-3xl rounded-lg p-4 sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-xl font-semibold">{titles[step]}</h2>
           <span className="text-sm text-muted-foreground">{step + 1} / 4</span>
